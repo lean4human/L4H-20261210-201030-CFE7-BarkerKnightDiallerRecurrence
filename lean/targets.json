@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201030-CFE7-BarkerKnightDiallerRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ be the number of length-$n$ digit strings that can be dialled by a chess knight on the specified telephone keypad. Each string records the starting digit followed by the digits reached on $n-1$ moves.\n\nProve that for every integer $n>6$,\n\n$$a(n)=6\\,a(n-2)-4\\,a(n-4).$$",
+          "title": "Barker’s Knight-Dialler Recurrence Conjecture",
+          "value": "The recurrence determines the count for each higher length from the counts two and four lengths earlier."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，记 $a(n)$ 为国际象棋的骑士在所给电话键盘上能拨出的长度为 $n$ 的数字串数目。每个数字串依次记录起始数字和随后 $n-1$ 步到达的数字。\n\n证明对每个整数 $n>6$ 都有\n\n$$a(n)=6\\,a(n-2)-4\\,a(n-4).$$",
+          "title": "巴克的骑士拨号递推猜想",
+          "value": "这条递推由长度少两位和少四位的计数确定更长数字串的总数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A327692, FORMULA (%F), the recurrence line in Colin Barker’s 1 October 2019 conjecture block, immediately after “G.f.”",
+        "path": "README.md",
+        "prior_credit": "Colin Barker stated the recurrence for $n>6$ on 1 October 2019. Francesca Arici recorded the case $n=6$ and outlined an eigenvalue approach on 17 April 2024. The cited Trureturing theorem proves the identity for all lengths $n\\ge 6$.",
+        "revision": "cff4043db2ef2b4b9ae8542413152e72e70d2be7",
+        "sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173"
+      },
+      "state": "preparing",
+      "target_digest": "66a930931aa70ca82e227b7c4dd43e94826e85436e6b654d5ec75b06d03e5c02"
+    }
+  }
 }
