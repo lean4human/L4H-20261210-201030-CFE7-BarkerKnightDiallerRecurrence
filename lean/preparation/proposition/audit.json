@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 0 the universal test over Fin 0 is empty, leaving all ten one-digit strings. For k = 1 the ordered adjacent pairs yield the twenty strings in the entry.",
+      "clause": "digit-strings-and-count",
+      "conclusion": "The cardinality knightDiallerCount(k) gives a(k+1), because the initial digit occupies a position before any knight moves.",
+      "definitions": "A digit string is a function Fin (k+1) → Fin 10. The finite product supplies every string once and the filter retains exactly those whose consecutive positions satisfy the declared adjacency.",
+      "dependencies": "Mathlib supplies the finite product and filter. The count uses the target’s explicitly defined knight adjacency as its sole condition on a candidate string.",
+      "hypotheses": "Digits belong to Fin 10 at every position, including the starting position. The only filter is the legal move condition applied at successive positions.",
+      "nonvacuity": "The source examples include the string 0 and the strings 04 and 06. The pair of adjacent digits zero and four supplies alternating strings of all positive lengths.",
+      "quantifiers": "For each integer length m at least one there is a unique natural number k = m−1 of moves. The filter checks all k adjacent pairs of string positions.",
+      "scope_and_credit": "Derek Lim’s sequence title, offset and examples define the count over all starting digits. Colin Barker’s contribution is the later recurrence for these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has neighbours four and six, and each of those has zero as a neighbour. Five is isolated and is counted among the legal one-digit strings.",
+      "clause": "keypad-and-legal-moves",
+      "conclusion": "The nine disjuncts give the coordinate-derived neighbour lists for every digit with a legal outgoing move. Digit five has an empty neighbour list.",
+      "definitions": "The digit coordinates come from the rows 123, 456, 789 and *0#. Two digit cells are adjacent precisely when the absolute coordinate differences are one and two in either order.",
+      "dependencies": "Adjacency uses equality and finite disjunctions on Fin 10. The coordinate table is represented in Lean by its complete set of directed legal digit-to-digit moves.",
+      "hypotheses": "Only digit cells are available to the knight. The string representation permits an initial zero and permits a later occurrence of any digit reached by legal moves.",
+      "nonvacuity": "The relation contains the moves from zero to four and from four to zero. The resulting string 040 exhibits both a leading zero and a return to an earlier digit.",
+      "quantifiers": "The relation considers every ordered pair of digit cells. The count applies this same relation at each step, with the initial position free to take any digit.",
+      "scope_and_credit": "The layout appears in the COMMENTS field of Lim’s entry. Its EXAMPLE and PROG fields corroborate the same digit cells and full move table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, the original equation concerns a(7), a(3) and a(5). Arici’s length-six identity is separately credited and the minimum target length remains seven.",
+      "clause": "universal-barker-recurrence",
+      "conclusion": "Over the integers Barker’s subtraction equality is equivalent to a(m) + 4 a(m−4) = 6 a(m−2). The additive equation also states an equality of the natural counts.",
+      "definitions": "At m = k+7 the move counts for a(m), a(m−4) and a(m−2) are indexed by k+6, k+2 and k+4, respectively.",
+      "dependencies": "The equation uses the frozen count and natural addition and multiplication. The independently cited Trureturing result covers it when instantiated at k+1.",
+      "hypotheses": "Barker’s lower bound on string length is the sole restriction. All earlier arguments used in the recurrence are positive string lengths with the same keypad rules.",
+      "nonvacuity": "The natural index zero gives a genuine obligation. With the entry’s initial data the two additive sides at this index each equal 1440.",
+      "quantifiers": "The Lean binder ranges over all k in the natural numbers. The substitution m = k+7 gives each integer length greater than six exactly once.",
+      "scope_and_credit": "This is Colin Barker’s 1 October 2019 recurrence in FORMULA. Arici’s later length-six comment and the fixed Trureturing prior-solution citation record subsequent contributions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea46e65d2ecf05c291c2f8252f4fd937a1c1cf404ed9cb5f210cc51d2364c3cb",
+  "repository": "lean4human/L4H-20261210-201030-CFE7-BarkerKnightDiallerRecurrence",
+  "reviewer_operation": "site-review-AGjOYLwtS3SlZlRZxgsT__MRk9LB__owtcEj3dIS-o0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the positive-length digit-string count, the full keypad and legal transitions, and Barker’s entire quantified recurrence. A327692 gives the length convention in its title and offset, the layout in COMMENTS, starting-digit examples and leading zero in EXAMPLE, the transitions in PROG, and the recurrence and attribution in FORMULA. The generating function is an equivalent formulation with the given initial counts, and the later length-six comment has its own source coordinate. All three clauses have contiguous anchors in the frozen README and Target.",
+  "source_digest": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173",
+  "target_id": "proposition"
+}
