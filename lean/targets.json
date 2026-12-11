@@ -24,6 +24,30 @@
           "value": "这条递推由长度少两位和少四位的计数确定更长数字串的总数。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero-move string has one digit, so its count is ten and includes five. The first asserted length is seven. The length-six equation belongs to Arici’s later comment and also lies within the fixed Trureturing theorem.",
+        "correspondence": {
+          "conclusion": "The frozen target states the equivalent additive equality a(m) + 4 a(m−4) = 6 a(m−2), with m the Lean natural index plus seven.",
+          "correspondence": "For every k, knightDiallerCount(k) represents a(k+1). At length m = k+7 the three counts are therefore knightDiallerCount(k+6), knightDiallerCount(k+2) and knightDiallerCount(k+4). Moving the fourth-lag term across the equality preserves the integer identity.",
+          "definitions": "At length n the entry counts strings of n digits, including the starting digit and one digit per move. The Lean count at k moves is the cardinality of the legal sequences indexed by Fin (k+1).",
+          "hypotheses": "The standard four-row keypad has digits one through nine and zero under eight. Every digit can start a string, and consecutive digits are connected by a knight move. Leading zeros and later returns to a digit are allowed.",
+          "reviewer": "site-review-AGjOYLwtS3SlZlRZxgsT__MRk9LB__owtcEj3dIS-o0",
+          "scope": "The universal range starts at string length seven. The same OEIS block also gives the equivalent ordinary generating function with the entry’s initial values, and Arici’s later comment adds the single boundary length six.",
+          "source_statement": "The FORMULA field of OEIS A327692 records Colin Barker’s identity a(n) = 6 a(n−2) − 4 a(n−4) for every integer n greater than six."
+        },
+        "dependencies": "The target uses Mathlib finite types, finite sets and natural arithmetic and gives the graph explicitly. The fixed Trureturing theorem appears in the prior-solution citation and can be used in a subsequent proof submission.",
+        "domains": "String lengths in Barker’s equation range over integers at least seven, in bijection with k in the natural numbers via m = k+7. Digits range over Fin 10 and each count is a natural number.",
+        "evidence": {
+          "audit_sha256": "6af46de9b8b8a2ce0b46ebb57d312368c293fc2ff407238afd8d2742debc66a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea46e65d2ecf05c291c2f8252f4fd937a1c1cf404ed9cb5f210cc51d2364c3cb"
+        },
+        "nonvacuity": "At any positive length, alternating the legal pair of digits zero and four gives a string. At the first target length the entry gives 1256 + 4·46 = 6·240.",
+        "preparer": "site-publication-cff4043db2ef2b4b9ae8542413152e72e70d2be7",
+        "reviewer": "site-review-AGjOYLwtS3SlZlRZxgsT__MRk9LB__owtcEj3dIS-o0",
+        "source_sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173",
+        "target_digest": "66a930931aa70ca82e227b7c4dd43e94826e85436e6b654d5ec75b06d03e5c02"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "cff4043db2ef2b4b9ae8542413152e72e70d2be7",
         "sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66a930931aa70ca82e227b7c4dd43e94826e85436e6b654d5ec75b06d03e5c02"
     }
   }

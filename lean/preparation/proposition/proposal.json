@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ be the number of length-$n$ digit strings that can be dialled by a chess knight on the specified telephone keypad. Each string records the starting digit followed by the digits reached on $n-1$ moves.",
+      "id": "digit-strings-and-count",
+      "lean_fragment": "def knightDiallerCount (n : ℕ) : ℕ :=\n  ((Fintype.piFinset\n      (fun _ : Fin (n + 1) => (Finset.univ : Finset (Fin 10)))).filter\n    (fun s : Fin (n + 1) → Fin 10 =>\n      ∀ i : Fin n, knightDiallerAdjacency (s i.castSucc) (s i.succ))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the keypad\n\n$$\\begin{matrix}1&2&3\\\\4&5&6\\\\7&8&9\\\\ *&0&\\#\\end{matrix}$$\n\nThe knight can start on any digit. Each move changes one coordinate by two cells and the other by one cell. Only the digit cells are available. Leading zeros and revisits to digits are allowed.",
+      "id": "keypad-and-legal-moves",
+      "lean_fragment": "abbrev knightDiallerAdjacency (i j : Fin 10) : Prop :=\n  (i = 0 ∧ (j = 4 ∨ j = 6)) ∨\n  (i = 1 ∧ (j = 6 ∨ j = 8)) ∨\n  (i = 2 ∧ (j = 7 ∨ j = 9)) ∨\n  (i = 3 ∧ (j = 4 ∨ j = 8)) ∨\n  (i = 4 ∧ (j = 3 ∨ j = 9 ∨ j = 0)) ∨\n  (i = 6 ∧ (j = 1 ∨ j = 7 ∨ j = 0)) ∨\n  (i = 7 ∧ (j = 2 ∨ j = 6)) ∨\n  (i = 8 ∧ (j = 1 ∨ j = 3)) ∨\n  (i = 9 ∧ (j = 2 ∨ j = 4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>6$,\n\n$$a(n)=6\\,a(n-2)-4\\,a(n-4).$$",
+      "id": "universal-barker-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    knightDiallerCount (n + 6) + 4 * knightDiallerCount (n + 2) =\n      6 * knightDiallerCount (n + 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cff4043db2ef2b4b9ae8542413152e72e70d2be7",
+  "reading": {
+    "en": {
+      "contribution": "The target counts strings directly as finite functions with adjacent digits linked by a legal knight move. Moving the fourth-lag term to the left expresses the conjecture as a natural-number equality over precisely Barker’s length range.",
+      "credit": "Derek Lim created OEIS A327692 on 22 September 2019. Colin Barker conjectured the recurrence for lengths greater than six on 1 October 2019. Francesca Arici added the length-six case and outlined an eigenvalue approach. The fixed Trureturing theorem proves the recurrence from length six onward.",
+      "motivation": "Counting digit strings reachable by knight moves gives a concrete sequence on the telephone keypad. The recurrence determines every term from length seven onward from counts at two and four fewer digits.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ be the number of length-$n$ digit strings that can be dialled by a chess knight on the specified telephone keypad. Each string records the starting digit followed by the digits reached on $n-1$ moves.\n\nProve that for every integer $n>6$,\n\n$$a(n)=6\\,a(n-2)-4\\,a(n-4).$$",
+      "title": "Barker’s Knight-Dialler Recurrence Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 直接以有限函数表示数字串，只对相邻数字施加骑士步约束，并计算合法串的基数。移项后的自然数等式恰好覆盖 Barker 所问的全部长度。",
+      "credit": "Derek Lim 于 2019 年 9 月 22 日建立 OEIS A327692。Colin Barker 于同年 10 月 1 日提出长度大于六的递推猜想。Francesca Arici 补充长度六的情形并概述特征值方法。Trureturing 的固定定理证明了长度从六起的递推。",
+      "motivation": "国际象棋的骑士在电话键盘上可拨出的数字串按长度计数，形成 OEIS A327692。该递推从长度七开始，用短两位及短四位的计数确定下一项。",
+      "statement": "对每个整数 $n\\ge 1$，记 $a(n)$ 为国际象棋的骑士在所给电话键盘上能拨出的长度为 $n$ 的数字串数目。每个数字串依次记录起始数字和随后 $n-1$ 步到达的数字。\n\n证明对每个整数 $n>6$ 都有\n\n$$a(n)=6\\,a(n-2)-4\\,a(n-4).$$",
+      "title": "巴克的骑士拨号递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201030-CFE7-BarkerKnightDiallerRecurrence",
+  "review_scope": {
+    "boundary_cases": "A zero-move string has one digit, so its count is ten and includes five. The first asserted length is seven. The length-six equation belongs to Arici’s later comment and also lies within the fixed Trureturing theorem.",
+    "correspondence": {
+      "conclusion": "The frozen target states the equivalent additive equality a(m) + 4 a(m−4) = 6 a(m−2), with m the Lean natural index plus seven.",
+      "correspondence": "For every k, knightDiallerCount(k) represents a(k+1). At length m = k+7 the three counts are therefore knightDiallerCount(k+6), knightDiallerCount(k+2) and knightDiallerCount(k+4). Moving the fourth-lag term across the equality preserves the integer identity.",
+      "definitions": "At length n the entry counts strings of n digits, including the starting digit and one digit per move. The Lean count at k moves is the cardinality of the legal sequences indexed by Fin (k+1).",
+      "hypotheses": "The standard four-row keypad has digits one through nine and zero under eight. Every digit can start a string, and consecutive digits are connected by a knight move. Leading zeros and later returns to a digit are allowed.",
+      "reviewer": "site-review-AGjOYLwtS3SlZlRZxgsT__MRk9LB__owtcEj3dIS-o0",
+      "scope": "The universal range starts at string length seven. The same OEIS block also gives the equivalent ordinary generating function with the entry’s initial values, and Arici’s later comment adds the single boundary length six.",
+      "source_statement": "The FORMULA field of OEIS A327692 records Colin Barker’s identity a(n) = 6 a(n−2) − 4 a(n−4) for every integer n greater than six."
+    },
+    "dependencies": "The target uses Mathlib finite types, finite sets and natural arithmetic and gives the graph explicitly. The fixed Trureturing theorem appears in the prior-solution citation and can be used in a subsequent proof submission.",
+    "domains": "String lengths in Barker’s equation range over integers at least seven, in bijection with k in the natural numbers via m = k+7. Digits range over Fin 10 and each count is a natural number.",
+    "nonvacuity": "At any positive length, alternating the legal pair of digits zero and four gives a string. At the first target length the entry gives 1256 + 4·46 = 6·240.",
+    "preparer": "site-publication-cff4043db2ef2b4b9ae8542413152e72e70d2be7",
+    "reviewer": "site-review-AGjOYLwtS3SlZlRZxgsT__MRk9LB__owtcEj3dIS-o0",
+    "source_sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173",
+    "target_digest": "66a930931aa70ca82e227b7c4dd43e94826e85436e6b654d5ec75b06d03e5c02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A327692, FORMULA (%F), the recurrence line in Colin Barker’s 1 October 2019 conjecture block, immediately after “G.f.”",
+    "path": "README.md",
+    "prior_credit": "Colin Barker stated the recurrence for $n>6$ on 1 October 2019. Francesca Arici recorded the case $n=6$ and outlined an eigenvalue approach on 17 April 2024. The cited Trureturing theorem proves the identity for all lengths $n\\ge 6$.",
+    "revision": "cff4043db2ef2b4b9ae8542413152e72e70d2be7",
+    "sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173"
+  },
+  "source_digest": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173",
+  "sources": {
+    "README.md": {
+      "sha256": "78152bb5499cde56a7e79780bf2faf11014d0d3b89339091938b3e783ccd0173"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Legal knight moves between digits on the telephone keypad. -/\nabbrev knightDiallerAdjacency (i j : Fin 10) : Prop :=\n  (i = 0 ∧ (j = 4 ∨ j = 6)) ∨\n  (i = 1 ∧ (j = 6 ∨ j = 8)) ∨\n  (i = 2 ∧ (j = 7 ∨ j = 9)) ∨\n  (i = 3 ∧ (j = 4 ∨ j = 8)) ∨\n  (i = 4 ∧ (j = 3 ∨ j = 9 ∨ j = 0)) ∨\n  (i = 6 ∧ (j = 1 ∨ j = 7 ∨ j = 0)) ∨\n  (i = 7 ∧ (j = 2 ∨ j = 6)) ∨\n  (i = 8 ∧ (j = 1 ∨ j = 3)) ∨\n  (i = 9 ∧ (j = 2 ∨ j = 4))\n\n/-- The number of digit strings formed by making exactly n knight moves. -/\ndef knightDiallerCount (n : ℕ) : ℕ :=\n  ((Fintype.piFinset\n      (fun _ : Fin (n + 1) => (Finset.univ : Finset (Fin 10)))).filter\n    (fun s : Fin (n + 1) → Fin 10 =>\n      ∀ i : Fin n, knightDiallerAdjacency (s i.castSucc) (s i.succ))).card\n\n/-- Barker's recurrence for all digit string lengths above six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    knightDiallerCount (n + 6) + 4 * knightDiallerCount (n + 2) =\n      6 * knightDiallerCount (n + 4)\n",
+    "state": "preparing",
+    "target_digest": "66a930931aa70ca82e227b7c4dd43e94826e85436e6b654d5ec75b06d03e5c02"
+  },
+  "target_id": "proposition"
+}
